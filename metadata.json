@@ -1,0 +1,8 @@
+{
+  "name": "ChronoGene: Global Longevity & Epigenetics Interactive Map",
+  "description": "Interactive simulation cartoon map of global epigenetics and anti-aging medical centers, featuring specialty departments, cutting-edge therapies, appointment booking, patient reviews, and real-time medical consultation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

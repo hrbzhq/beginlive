@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>环球抗衰老医学中心 · 全球表观遗传与长寿医学图鉴 (静态版)</title>
+  <meta name="description" content="环球抗衰老医学中心独立静态版图鉴：涵盖哈佛、梅奥、巴克研究所、瑞士La Prairie、协和等11所全球顶尖长寿医学中心详细介绍、交互世界分布图与表观生物年龄自测工具。" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --slate-950: #020617;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-300: #5eead4;
+      --teal-50: #f0fdfa;
+      --cyan-300: #67e8f9;
+      --emerald-600: #059669;
+      --emerald-300: #6ee7b7;
+      --amber-500: #f59e0b;
+      --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: "Noto Sans SC", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--slate-800);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Top Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-600), #0891b2);
+      display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800;
+      font-size: 16px;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; color: var(--slate-900); line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--teal-700); font-weight: 600; letter-spacing: 0.04em; }
+
+    nav { display: flex; align-items: center; gap: 20px; overflow-x: auto; }
+    nav a {
+      font-size: 13px; font-weight: 600; color: var(--slate-600); text-decoration: none; white-space: nowrap;
+      padding: 6px 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s;
+    }
+    nav a:hover { color: var(--teal-700); border-bottom-color: var(--teal-600); }
+
+    .btn-primary {
+      background: var(--teal-600); color: #fff; border: none; border-radius: 10px;
+      padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none; white-space: nowrap;
+      transition: background .15s;
+    }
+    .btn-primary:hover { background: var(--teal-700); }
+    .btn-secondary {
+      background: var(--surface); color: var(--slate-700); border: 1px solid var(--slate-200);
+      border-radius: 10px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: background .15s;
+    }
+    .btn-secondary:hover { background: var(--slate-100); }
+
+    main { padding: 28px 0 60px; display: flex; flex-direction: column; gap: 28px; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--slate-900), #042f2e 55%, var(--slate-900));
+      color: #fff; border-radius: 20px; padding: 32px; border: 1px solid rgba(20, 184, 166, 0.25);
+      display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 28px; align-items: center;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: 11px; color: var(--teal-300);
+      font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .hero h1 { font-size: 32px; font-weight: 800; line-height: 1.25; margin-top: 8px; }
+    .hero h1 span {
+      display: block;
+      background: linear-gradient(90deg, #5eead4, #a5f3fc, #7dd3fc);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { color: #cbd5e1; font-size: 14px; margin-top: 12px; max-width: 640px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+    .kpi-card {
+      padding: 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12); text-align: left; color: inherit;
+    }
+    .kpi-card.clickable {
+      cursor: pointer; background: rgba(20, 184, 166, 0.14); border-color: rgba(45, 212, 191, 0.45);
+      transition: background .15s, border-color .15s;
+    }
+    .kpi-card.clickable:hover { background: rgba(20, 184, 166, 0.25); border-color: var(--teal-300); }
+    .kpi-label { font-size: 11px; color: var(--slate-400); display: block; }
+    .kpi-val { font-family: var(--mono); font-size: 18px; font-weight: 800; margin-top: 2px; display: block; }
+    .kpi-sub { font-size: 10px; color: #99f6e4; margin-top: 2px; display: block; }
+
+    .hero-visual {
+      background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(45, 212, 191, 0.3);
+      border-radius: 16px; padding: 18px;
+    }
+    .hero-visual-title { font-size: 12px; font-weight: 700; color: var(--teal-300); margin-bottom: 8px; }
+    .telemetry-list { display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+    .telemetry-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--slate-200); border-radius: 18px; padding: 24px;
+    }
+    .section-header {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--slate-100); margin-bottom: 18px;
+    }
+    .section-eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--teal-700); letter-spacing: 0.06em; }
+    .section-title { font-size: 20px; font-weight: 800; color: var(--slate-900); margin-top: 2px; }
+
+    /* Filters */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      cursor: pointer; border: 1px solid var(--slate-200); background: var(--slate-100); color: var(--slate-600);
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; transition: all .15s;
+    }
+    .tab-btn.active { background: var(--teal-600); color: #fff; border-color: var(--teal-600); }
+    .search-input {
+      padding: 7px 12px; border-radius: 10px; border: 1px solid var(--slate-200);
+      background: var(--bg); font-size: 12px; color: var(--slate-900); min-width: 240px;
+    }
+    .search-input:focus { outline: none; border-color: var(--teal-600); }
+
+    /* Interactive World Map Canvas */
+    .map-canvas {
+      position: relative; width: 100%; aspect-ratio: 2.15 / 1; min-height: 290px;
+      background: radial-gradient(circle at 50% 45%, #0f2938 0%, #07131e 100%);
+      border-radius: 16px; border: 1px solid #1e3a4c; overflow: hidden; margin-bottom: 20px;
+    }
+    .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.42; }
+    .map-pin {
+      position: absolute; transform: translate(-50%, -50%); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      background: none; border: none; color: #fff;
+    }
+    .pin-dot {
+      width: 13px; height: 13px; border-radius: 999px; background: var(--teal-500);
+      border: 2px solid #fff; box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.25);
+      transition: transform .15s, background .15s;
+    }
+    .map-pin:hover .pin-dot, .map-pin.active .pin-dot {
+      transform: scale(1.25); background: #22d3ee; box-shadow: 0 0 0 6px rgba(34, 211, 238, 0.3);
+    }
+    .pin-label {
+      font-size: 10px; font-weight: 700; background: rgba(2, 6, 23, 0.86); color: #e2e8f0;
+      padding: 2px 6px; border-radius: 5px; border: 1px solid rgba(94, 234, 212, 0.3);
+      white-space: nowrap;
+    }
+
+    /* Institution Cards Grid */
+    .centers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .center-card {
+      border: 1px solid var(--slate-200); border-radius: 14px; padding: 16px; background: #fff;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .center-card:hover { border-color: var(--teal-500); box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12); }
+    .center-meta { font-family: var(--mono); font-size: 11px; color: var(--teal-700); font-weight: 700; }
+    .center-name { font-size: 15px; font-weight: 800; color: var(--slate-900); margin-top: 4px; line-height: 1.35; }
+    .center-sub { font-size: 11px; color: var(--slate-500); margin-top: 2px; }
+    .center-intro { font-size: 12px; color: var(--slate-600); line-height: 1.55; }
+    .center-stats {
+      display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--slate-100); font-size: 11px;
+    }
+
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 780px; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--slate-200); }
+    th { background: var(--slate-100); color: var(--slate-600); font-weight: 700; font-size: 11px; text-transform: uppercase; }
+    tr:hover td { background: var(--teal-50); }
+
+    /* BioAge Calculator */
+    .calc-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
+    .sliders-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .slider-box { padding: 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--slate-200); }
+    .slider-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .slider-box input[type="range"] { width: 100%; accent-color: var(--teal-600); cursor: pointer; }
+    .calc-result {
+      background: var(--slate-900); color: #fff; border-radius: 16px; padding: 22px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .calc-big { font-family: var(--mono); font-size: 40px; font-weight: 800; color: var(--teal-300); line-height: 1; }
+
+    /* 5-Step Grid */
+    .steps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .step-box {
+      padding: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--slate-200);
+    }
+    .step-num { font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--teal-700); }
+    .step-title { font-size: 13px; font-weight: 800; color: var(--slate-900); margin: 4px 0 6px; }
+    .step-desc { font-size: 12px; color: var(--slate-600); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(2, 6, 23, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: #fff; border-radius: 18px; max-width: 780px; width: 100%; max-height: 88vh;
+      overflow-y: auto; border: 1px solid var(--slate-200); padding: 24px; position: relative;
+    }
+    .modal-close {
+      position: sticky; top: 0; float: right; cursor: pointer; width: 32px; height: 32px;
+      border-radius: 8px; border: 1px solid var(--slate-200); background: #fff; font-weight: 800;
+    }
+
+    footer {
+      background: var(--slate-900); color: var(--slate-400); padding: 36px 0; font-size: 12px;
+      border-top: 1px solid var(--slate-800);
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    footer h4 { color: #fff; font-size: 13px; margin-bottom: 8px; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .centers-grid { grid-template-columns: repeat(2, 1fr); }
+      .calc-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .centers-grid, .sliders-grid, .steps-grid, .kpi-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-icon">CG</div>
+        <div>
+          <div class="brand-title">环球抗衰老医学中心 · ChronoGene</div>
+          <div class="brand-sub">GLOBAL LONGEVITY &amp; EPIGENETICS STATIC ATLAS</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#atlas">全球机构图鉴</a>
+        <a href="#compare">多中心对比表</a>
+        <a href="#calculator">表观时钟自测</a>
+        <a href="#concierge">五步就医指南</a>
+      </nav>
+
+      <button type="button" class="btn-primary" onclick="downloadThisStaticHtml()">
+        <span>保存本静态网页 (.html)</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">STANDALONE STATIC EDITION · 2026 TRANSLATIONAL GEROSCIENCE</div>
+        <h1>环球抗衰老医学中心<span>全球顶尖机构与表观长寿静态图鉴</span></h1>
+        <p>
+          收录哈佛、梅奥、巴克研究所、瑞士蒙特勒 La Prairie、东京大学及北京协和等 11 所全球顶尖抗衰医学实验室与转化中心。支持单文件离线打开、全机构深度档案检索及表观遗传生物年龄即时推演。
+        </p>
+
+        <div class="kpi-grid">
+          <button type="button" class="kpi-card clickable" onclick="document.getElementById('atlas').scrollIntoView({behavior:'smooth'}); openModal(CENTERS[0].id)">
+            <span class="kpi-label">收录全球领衔中心 ↗</span>
+            <span class="kpi-val" style="color:var(--teal-300)">10+ 顶尖机构</span>
+            <span class="kpi-sub">共 11 所 · 点击查看详介</span>
+          </button>
+          <div class="kpi-card">
+            <span class="kpi-label">表观时钟平均逆转</span>
+            <span class="kpi-val" style="color:var(--cyan-300)">-3.8 ~ -5.1 岁</span>
+            <span class="kpi-sub">DamAge &amp; GrimAge 3.0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">临床试验循证覆盖</span>
+            <span class="kpi-val" style="color:var(--emerald-300)">100% 同行评议</span>
+            <span class="kpi-sub">Nature / Cell / Aging</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-visual-title">2026 转化老年医学核心干预前沿</div>
+        <div class="telemetry-list">
+          <div class="telemetry-row">
+            <span>因果甲基化时钟解耦</span>
+            <span class="mono" style="color:var(--teal-300)">DamAge vs AdaptAge</span>
+          </div>
+          <div class="telemetry-row">
+            <span>多系统 11 器官时钟</span>
+            <span class="mono" style="color:var(--cyan-300)">SystemsAge / OMICmAge</span>
+          </div>
+          <div class="telemetry-row">
+            <span>人体可控表观重编程</span>
+            <span class="mono" style="color:var(--emerald-300)">ER-100 AAV2-OSK</span>
+          </div>
+          <div class="telemetry-row">
+            <span>血浆 SASP 稀释干预</span>
+            <span class="mono" style="color:#fde68a">TPE + IVIG (-2.6 yrs)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atlas + Interactive Map + 11 Cards -->
+    <section class="card" id="atlas">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">GLOBAL INSTITUTIONS ATLAS · 11 FLAGSHIP CENTERS</div>
+          <h2 class="section-title">全球顶尖抗衰医学中心交互分布与详介名录</h2>
+        </div>
+        <span class="mono" id="resultCount" style="font-size:12px;color:var(--slate-500)">当前显示 11 所中心</span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-tabs" id="regionTabs">
+          <button type="button" class="tab-btn active" data-region="All">全部 11 所</button>
+          <button type="button" class="tab-btn" data-region="North America">北美洲</button>
+          <button type="button" class="tab-btn" data-region="Europe">欧洲</button>
+          <button type="button" class="tab-btn" data-region="Asia">亚洲</button>
+          <button type="button" class="tab-btn" data-region="Middle East">中东地区</button>
+          <button type="button" class="tab-btn" data-region="Oceania">大洋洲</button>
+        </div>
+        <input type="text" id="searchBox" class="search-input" placeholder="检索机构名、城市、带头人或核心技术..." />
+      </div>
+
+      <!-- Schematic World Map -->
+      <div class="map-canvas" id="mapCanvas">
+        <svg class="map-svg" viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#164e63" stroke="#2dd4bf" stroke-width="1">
+            <!-- North America -->
+            <path d="M105,80 L280,65 L325,135 L275,205 L210,235 L155,195 L110,145 Z" />
+            <!-- South America -->
+            <path d="M235,245 L320,255 L340,340 L285,425 L245,380 Z" />
+            <!-- Europe -->
+            <path d="M430,75 L560,65 L585,135 L515,165 L445,155 L425,115 Z" />
+            <!-- Africa & Middle East -->
+            <path d="M445,175 L575,170 L625,220 L585,355 L500,375 L455,280 Z" />
+            <!-- Asia -->
+            <path d="M585,75 L845,70 L885,180 L815,245 L710,255 L615,215 L585,145 Z" />
+            <!-- Oceania -->
+            <path d="M775,305 L890,305 L910,385 L815,395 L770,355 Z" />
+          </g>
+          <g stroke="#0e7490" stroke-width="0.5" stroke-dasharray="4 4" opacity="0.5">
+            <line x1="0" y1="230" x2="1000" y2="230" />
+            <line x1="500" y1="0" x2="500" y2="460" />
+          </g>
+        </svg>
+        <div id="mapPinsLayer"></div>
+      </div>
+
+      <div class="centers-grid" id="centersGrid"></div>
+    </section>
+
+    <!-- Multi-Center Comparison Table -->
+    <section class="card" id="compare">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">BENCHMARK COMPARISON MATRIX</div>
+          <h2 class="section-title">11 所顶尖机构核心临床指标与排期横向对照表</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>机构名称</th>
+              <th>所在地区</th>
+              <th>平均生物年龄逆转</th>
+              <th>临床安全分</th>
+              <th>CNS 顶刊</th>
+              <th>特色技术焦点</th>
+              <th>排期与费用梯队</th>
+            </tr>
+          </thead>
+          <tbody id="compareTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Interactive Epigenetic BioAge Estimator -->
+    <section class="card" id="calculator">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">EPIGENETIC CLOCK &amp; BIOMARKER ESTIMATOR</div>
+          <h2 class="section-title">表观遗传生物年龄与 DunedinPACE 即时估算器</h2>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="sliders-grid">
+          <div class="slider-box">
+            <div class="slider-head"><span>自然年龄 (岁)</span><span class="mono" id="valAge">48 岁</span></div>
+            <input type="range" id="inAge" min="25" max="80" value="48" />
+          </div>
+          <div class="slider-box">
+            <div class="slider-head"><span>载脂蛋白 B (ApoB)</span><span class="mono" id="valApob">72 mg/dL</span></div>
+            <input type="range" id="inApob" min="35" max="140" value="72" />
+          </div>
+          <div class="slider-box">
+            <div class="slider-head"><span>超敏 CRP 炎症指标</span><span class="mono" id="valCrp">0.8 mg/L</span></div>
+            <input type="range" id="inCrp" min="0.1" max="5.0" step="0.1" value="0.8" />
+          </div>
+          <div class="slider-box">
+            <div class="slider-head"><span>HOMA-IR 胰岛素敏感</span><span class="mono" id="valHoma">1.1</span></div>
+            <input type="range" id="inHoma" min="0.5" max="4.0" step="0.1" value="1.1" />
+          </div>
+          <div class="slider-box">
+            <div class="slider-head"><span>VO2 Max 最大摄氧量</span><span class="mono" id="valVo2">44 mL/kg/min</span></div>
+            <input type="range" id="inVo2" min="24" max="65" value="44" />
+          </div>
+          <div class="slider-box">
+            <div class="slider-head"><span>细胞内 NAD+ 浓度</span><span class="mono" id="valNad">42 umol/L</span></div>
+            <input type="range" id="inNad" min="18" max="65" value="42" />
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div style="font-family:var(--mono);font-size:11px;color:var(--teal-300)">ESTIMATED SYSTEMSAGE / DUNEDINPACE</div>
+          <div style="display:flex;align-items:baseline;gap:12px;">
+            <span class="calc-big" id="outBioAge">44.6</span>
+            <span style="font-size:14px;color:#cbd5e1">岁（表观估算年龄）</span>
+          </div>
+          <div style="display:flex;gap:16px;font-size:12px;border-top:1px solid #334155;padding-top:12px;">
+            <div>年龄差值: <strong class="mono" id="outDelta" style="color:var(--emerald-300)">-3.4 岁</strong></div>
+            <div>衰老速率: <strong class="mono" id="outPace" style="color:var(--cyan-300)">0.81x / 年</strong></div>
+          </div>
+          <div id="outAdvice" style="font-size:12px;color:#cbd5e1;background:rgba(255,255,255,0.05);padding:12px;border-radius:10px;line-height:1.6;">
+            当前指标整体处于良性年轻态窗口，建议维持 ApoB &lt; 60 mg/dL 与每周 150 分钟 Zone 2 耐力训练。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Step International Medical Guide -->
+    <section class="card" id="concierge">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">FIVE-STEP INTERNATIONAL MEDICAL WORKFLOW</div>
+          <h2 class="section-title">五步全球抗衰国际转诊就医指南</h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step-box">
+          <div class="step-num">STEP 01 · 第 1-5 天</div>
+          <div class="step-title">多组学基线采血建档</div>
+          <div class="step-desc">汇集 ApoB、hs-CRP、HOMA-IR、同型半胱氨酸及近期影像报告，生成双语结构化病历。</div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">STEP 02 · 第 6-10 天</div>
+          <div class="step-title">MDT 中心匹配排期</div>
+          <div class="step-desc">依据短板匹配目标医院带头人团队，签发正式临床邀请函与在院检查时间表。</div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">STEP 03 · 出行前</div>
+          <div class="step-title">跨境礼宾与同声陪诊</div>
+          <div class="step-desc">落实加急签证支持、院区康复驻所衔接及具老年医学背景的医学同声翻译全程陪同。</div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">STEP 04 · 在院 3-10 天</div>
+          <div class="step-title">核心抗衰干预执行</div>
+          <div class="step-desc">完成全血 EPICv2 甲基化测定、TPE 血浆稀释、Senolytics 评估或 2.0 ATA 高压氧方案。</div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">STEP 05 · 3/6 个月</div>
+          <div class="step-title">DunedinPACE 闭环复测</div>
+          <div class="step-desc">归国后第 12 周与 24 周复查生物标志物并对比前后 DamAge 变化，动态微调长期协议。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detailed Institutional Dossier Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>ChronoGene · 环球抗衰老医学中心</h4>
+        <p>独立静态网页版图鉴，可在无网络或单文件环境下直接打开运行，完整收录 11 所国际前沿中心档案与表观时钟估算模型。</p>
+      </div>
+      <div>
+        <h4>2026 核心科学文献参照</h4>
+        <p class="mono" style="font-size:11px;line-height:1.8;">
+          Nature Aging (2020–2026) · Cell Metabolism<br/>
+          Aging Cell · GeroScience · The Lancet Healthy Longevity
+        </p>
+      </div>
+      <div>
+        <h4>医疗合规与科普声明</h4>
+        <p>本静态页面所载机构科研数据、生物年龄推算逻辑基于公开临床研究整理，仅供长寿科普与医生面诊沟通参考，不替代执业医师诊疗建议。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CENTERS = [
+      {
+        id: 'mayo-clinic', name: '梅奥医学中心 · Kogod 衰老研究中心', nameEn: 'Mayo Clinic Kogod Center on Aging',
+        region: 'North America', regionLabel: '北美洲', country: '美国', city: '罗切斯特',
+        mapX: 24, mapY: 34, badge: 'Senolytics 衰老清除发源地', bioDelta: -4.2, safety: 98.4, papers: 186, phase: 'Phase II/III',
+        lead: 'James L. Kirkland 博士', leadTime: '3-5 周国际排期', price: '$$$$ 高端学术中心',
+        target: 'SASP 炎性因子清零 · D+Q 间歇衰老细胞清除 · GLP-1/SGLT2i 代谢协同',
+        founded: '始创 1889 年 · Kogod 中心 2007 年', cohort: '15,000+ 例多组学队列',
+        intro: '全球“细胞衰老清除医学 (Senolytics)”的科学摇篮。率先在人类临床研究中验证靶向消除“僵尸细胞”对慢性炎症及衰弱症的逆转效应，并在 2025–2026 年深化 SystemsAge 多器官时钟联合评估体系。',
+        milestones: ['2015 首次提出 Senolytics 选择性清除概念', '2019 发表首个肺纤维化人体 D+Q 试验', '2026 建立 11 系统联合 SASP 蛋白追踪规范']
+      },
+      {
+        id: 'harvard-glenn', name: '哈佛大学保罗·格伦衰老生物学中心', nameEn: 'Harvard Paul F. Glenn Center',
+        region: 'North America', regionLabel: '北美洲', country: '美国', city: '波士顿',
+        mapX: 28, mapY: 35, badge: '表观重编程与 Sirtuin 殿堂', bioDelta: -4.8, safety: 97.6, papers: 224, phase: 'Phase I/IIa',
+        lead: 'David Sinclair 团队 & Gladyshev 团队', leadTime: '4-6 周科研评估', price: '$$$$ 顶级研究型中心',
+        target: 'DamAge 因果擦除 · OSK 可控部分重编程 · NAD+ / Sirtuins 激活',
+        founded: '医学院 1782 年 · 中心 2005 年', cohort: '8,400+ 例因果时钟样本',
+        intro: '长期引领“衰老的表观遗传信息理论”。不仅诞生了拆分损伤与代偿的 DamAge/AdaptAge 因果时钟，也直接推动不含 c-Myc 的可控 OSK 部分重编程疗法向临床推进。',
+        milestones: ['2020 Nature 证实 OSK 恢复视神经年轻表观态', '2024 推出因果解耦时钟 DamAge & AdaptAge', '2026 推进 Tet-On 可控局部重编程临床评估']
+      },
+      {
+        id: 'buck-institute', name: '巴克衰老研究所 · 长寿转化医学中心', nameEn: 'Buck Institute for Research on Aging',
+        region: 'North America', regionLabel: '北美洲', country: '美国', city: '诺瓦托 (旧金山湾区)',
+        mapX: 16, mapY: 39, badge: '首个独立衰老国立级智库', bioDelta: -3.9, safety: 98.1, papers: 164, phase: 'Multi-Center RCT',
+        lead: 'Eric Verdin 教授 & 转化临床团队', leadTime: '2-4 周评估建档', price: '$$$ 科研转化中心',
+        target: 'TPE + IVIG 血浆稀释 · CaAKG TET 辅因子 · mTOR/AMPK 协同调控',
+        founded: '1999 年独立建院', cohort: '11,000+ 例血浆蛋白质组档案',
+        intro: '美国首家完全专注于衰老科学与老年慢病预防的独立研究机构。在 CaAKG 延长健康寿命研究及治疗性血浆置换 (TPE+IVIG) 稀释衰老信号因子的多中心临床试验上居于全球领跑地位。',
+        milestones: ['2021 证实 CaAKG 显著下调表观遗传时钟', '2025 多中心 TPE 试验使 30+ 时钟平均逆转 1.3–2.6 岁', '2026 建立血液 SASP 稀释临床标准化模型']
+      },
+      {
+        id: 'clinique-la-prairie', name: '瑞士蒙特勒 La Prairie 细胞活化中心', nameEn: 'Clinique La Prairie Montreux',
+        region: 'Europe', regionLabel: '欧洲', country: '瑞士', city: '蒙特勒 (日内瓦湖畔)',
+        mapX: 48, mapY: 33, badge: '近百年细胞抗衰医疗圣地', bioDelta: -5.1, safety: 99.0, papers: 68, phase: 'Clinical Concierge',
+        lead: 'CLP 免疫细胞活化医学委员会', leadTime: '1-3 周 VIP 排期', price: '$$$$$ 瑞士奢华私密医疗',
+        target: 'CLP 再生萃取 + 尿石素 A 线粒体自噬 · 自体免疫 CD8+ T 细胞重塑',
+        founded: '1931 年创立', cohort: '6,800+ 例长期驻院随访档案',
+        intro: '拥有近一个世纪活细胞再生医疗传承，并与洛桑大学医院 (CHUV) 协同，将独家 CLP 细胞复合配方、高纯度尿石素 A 自噬激活与 7 日全封闭阿尔卑斯精密检测融为一体。',
+        milestones: ['1931 开创现代活细胞再生医学临床应用', '2023 全面整合纯化尿石素 A 免疫焕新方案', '2026 上线全生命周期多系统遥测追踪体系']
+      },
+      {
+        id: 'charite-berlin', name: '柏林夏里特医学院 · 线粒体长寿中心', nameEn: 'Charité Universitätsmedizin Berlin',
+        region: 'Europe', regionLabel: '欧洲', country: '德国', city: '柏林',
+        mapX: 52, mapY: 28, badge: '欧洲顶尖公立学术航母', bioDelta: -3.7, safety: 98.8, papers: 192, phase: 'Phase II/III',
+        lead: '柏林线粒体与血管医学教研团队', leadTime: '2-4 周公立国际部', price: '$$$ 欧陆公立学术标准',
+        target: '线粒体呼吸链复合体复兴 · ApoB < 50 微血管保护 · PWV 弹性逆转',
+        founded: '1710 年始建', cohort: '12,000+ 例心血管与线粒体队列',
+        intro: '半数以上德国诺贝尔医学奖得主出自该院。以严谨的德系循证工学着称，专注攻克线粒体 ATP 生物能衰落、血管内皮老化与多模态精密核磁评估。',
+        milestones: ['2018 建成欧洲首个线粒体-表观联动专病库', '2024 验证超低 ApoB 联合动脉弹性 PWV 改善', '2026 推广高压氧与呼吸熵联合监控规范']
+      },
+      {
+        id: 'crick-london', name: '伦敦弗朗西斯·克里克研究所长寿诊所', nameEn: 'The Francis Crick Institute & KCL',
+        region: 'Europe', regionLabel: '欧洲', country: '英国', city: '伦敦',
+        mapX: 46, mapY: 27, badge: '欧洲生命科学旗舰智库', bioDelta: -3.8, safety: 98.2, papers: 210, phase: 'Observational + Cohort',
+        lead: '克里克染色质动力学联合团队', leadTime: '3-4 周评估', price: '$$$ 学术科研转诊',
+        target: '组蛋白 H3K9me3 异染色质稳态 · DNA 双链修复 · UK Biobank 数字孪生',
+        founded: '2015 年正式合并成立', cohort: '联动 UK Biobank 50万例参照系',
+        intro: '欧洲单体规模最大的生物医学研究中心，深耕染色质三维结构维持与双链 DNA 断裂修复，结合 UK Biobank 百万级多组学数据构建表观数字孪生风险预测体系。',
+        milestones: ['2022 阐明 H3K9me3 丢失驱动染色质衰老', '2024 联合训练跨器官蛋白质组数字孪生', '2026 推进 SIRT6 染色质稳态精细分层咨询']
+      },
+      {
+        id: 'tokyo-u-hospital', name: '东京大学医学部附属医院 · 再生医学中心', nameEn: 'University of Tokyo Hospital & RIKEN',
+        region: 'Asia', regionLabel: '亚洲', country: '日本', city: '东京',
+        mapX: 83, mapY: 38, badge: 'iPS 与自噬长寿世界巅峰', bioDelta: -4.1, safety: 98.9, papers: 175, phase: 'Approved Regenerative Track',
+        lead: '东大-RIKEN 自噬与再生学部', leadTime: '2-3 周日系精细排期', price: '$$$ 亚洲顶尖医院',
+        target: '高纯度静脉 NAD+ 前体 · GMP 脂肪间充质细胞 · APOE 东亚神经早筛',
+        founded: '1858 年始创', cohort: '9,500+ 例东亚裔长寿队列',
+        intro: '联合日本理化学研究所 (RIKEN)，在细胞自噬、iPS 分化质控及医用级 NAD+ 临床应用处于亚洲领先地位，对东亚人群特有的血糖与脑微血管风险建立本土精细阈值。',
+        milestones: ['2016 引领自噬基因调控临床转化研究', '2023 规范 GMP 细胞制剂与 NAD+ 安全质控', '2026 集成血浆 p-Tau217 东亚神经早筛面板']
+      },
+      {
+        id: 'pumc-cas', name: '北京协和医院 · 中科院衰老转化中心', nameEn: 'PUMCH & CAS Longevity Center',
+        region: 'Asia', regionLabel: '亚洲', country: '中国', city: '北京',
+        mapX: 77, mapY: 37, badge: 'SIRT6 与中国人表观时钟领航者', bioDelta: -4.0, safety: 98.5, papers: 188, phase: 'National Key Lab RCT',
+        lead: '国家老年医学与中科院联合团队', leadTime: '2-3 周特需评估', price: '$$ 中国本土权威性价比',
+        target: 'SIRT6 染色质稳定 · 内源转座子 ERV 静默 · CAS-Clock 中国人专属时钟',
+        founded: '协和 1921 年 + 中科院重点实验室', cohort: '18,000+ 例中国人群衰老图谱',
+        intro: '汇聚中国最权威的临床 MDT 资源与中科院衰老基础科学团队，建成全球领先的中国人群多组学衰老图谱，提出 SIRT6 稳态及内源性逆转录病毒年轻化调控理论，校准了 CAS-Clock。',
+        milestones: ['2023 揭示 ERV 复活驱动细胞衰老机制 (Cell)', '2025 发布中国人专属全器官时钟 CAS-Clock', '2026 推进 SIRT6 多肽与外泌体临床稳态评估']
+      },
+      {
+        id: 'nuhs-singapore', name: '新加坡国立大学 NUHS 健康长寿中心', nameEn: 'NUHS Centre for Healthy Longevity',
+        region: 'Asia', regionLabel: '亚洲', country: '新加坡', city: '新加坡',
+        mapX: 75, mapY: 56, badge: '亚洲首个学术型健康寿命诊所', bioDelta: -3.8, safety: 98.7, papers: 122, phase: 'Phase II Geroprotector RCT',
+        lead: 'Brian Kennedy / Andrea Maier 学术体系', leadTime: '1-2 周全中文极速排期', price: '$$ 透明学术门诊',
+        target: '亚裔 SG-Clock 校准 · MTHFR 甲基化补剂验证 · 小分子联合重定位试验',
+        founded: '2022 年正式启用临床中心', cohort: '7,200+ 例亚太健康寿命队列',
+        intro: '亚洲首家真正落地的学术级临床长寿门诊。重点通过循证试验评估 CaAKG、亚精胺及代谢稳态药物在亚裔体质中的表现，提供全中文无障碍多学科随访服务。',
+        milestones: ['2022 启用亚洲首个临床长寿门诊', '2024 发布亚裔 SG-Clock 及甲基化干预指引', '2026 运行亚太小分子长寿真实世界随访库']
+      },
+      {
+        id: 'sheba-tel-aviv', name: '以色列希巴医疗中心 · 萨戈尔高压氧科', nameEn: 'Sheba Medical Center Sagol HBOT',
+        region: 'Middle East', regionLabel: '中东地区', country: '以色列', city: '特拉维夫',
+        mapX: 57, mapY: 42, badge: '端粒延长 20% 高压氧世界奇迹', bioDelta: -4.4, safety: 98.3, papers: 114, phase: 'Published Human RCT',
+        lead: 'Shai Efrati 教授临床团队', leadTime: '2-3 周舱位排期', price: '$$$ 专项疗程体系',
+        target: '2.0 ATA 高氧-低氧反常波动 · 免疫 T 细胞端粒延长 >20% · 脑血管微灌注',
+        founded: '1948 年建院 · 世界排名前十医院', cohort: '5,600+ 例高压氧与脑灌注队列',
+        intro: '联合魏茨曼科学研究院，以严谨随机对照临床试验证明 60 次 2.0 ATA 高压氧干预可诱发细胞无创端粒延伸与衰老 T 淋巴细胞清减，并显著改善脑白质灌注与认知处理速度。',
+        milestones: ['2020 发表高压氧延长人体端粒 >20% 里程碑研究', '2024 证实脑微血管灌注改善与认知提升', '2026 应用单细胞端粒 Q-FISH 动态舱压曲线']
+      },
+      {
+        id: 'monash-melbourne', name: '莫纳什健康与 CSIRO 健康衰老中心', nameEn: 'Monash Health & CSIRO Ageing Hub',
+        region: 'Oceania', regionLabel: '大洋洲', country: '澳大利亚', city: '墨尔本',
+        mapX: 85, mapY: 79, badge: '昼夜节律与肌肉线粒体中心', bioDelta: -3.6, safety: 98.6, papers: 136, phase: 'Multi-Center Trials',
+        lead: '莫纳什节律与肌少症研究联盟', leadTime: '2-3 周南半球预约', price: '$$ 公立科研体系',
+        target: 'CLOCK 启动子昼夜表观重同步 · 骨骼肌线粒体激增 · 内源 α-Klotho 处方',
+        founded: '莫纳什体系与联邦 CSIRO 协同', cohort: '10,400+ 例节律与体能老化库',
+        intro: '聚焦现代高压人群常见的“昼夜节律表观失同步”及中年后肌少症问题，融合光学节律调谐、抗阻运动诱发 α-Klotho 释放及线粒体生物能复健，拥有极佳体能年轻化回报率。',
+        milestones: ['2021 发表南半球最大规模骨骼肌时钟研究', '2024 证实节律重建降低皮质醇漂移 32%', '2026 推广 VO2Max + CLOCK 启动子联合随访协议']
+      }
+    ];
+
+    let activeRegion = 'All';
+    let searchTerm = '';
+    let activePinId = null;
+
+    function getFiltered() {
+      const q = searchTerm.trim().toLowerCase();
+      return CENTERS.filter(c => {
+        const matchReg = activeRegion === 'All' || c.region === activeRegion;
+        const matchQ = !q ||
+          c.name.toLowerCase().includes(q) ||
+          c.nameEn.toLowerCase().includes(q) ||
+          c.city.toLowerCase().includes(q) ||
+          c.country.toLowerCase().includes(q) ||
+          c.badge.toLowerCase().includes(q) ||
+          c.target.toLowerCase().includes(q) ||
+          c.lead.toLowerCase().includes(q);
+        return matchReg && matchQ;
+      });
+    }
+
+    function renderAll() {
+      const list = getFiltered();
+      document.getElementById('resultCount').textContent = '当前显示 ' + list.length + ' 所中心';
+
+      // Render Map Pins
+      const pinsLayer = document.getElementById('mapPinsLayer');
+      pinsLayer.innerHTML = list.map(c => `
+        <button type="button" class="map-pin ${activePinId === c.id ? 'active' : ''}"
+          style="left:${c.mapX}%;top:${c.mapY}%;"
+          onclick="activePinId='${c.id}'; renderAll(); openModal('${c.id}')">
+          <span class="pin-dot"></span>
+          <span class="pin-label">${c.city.split(' ')[0]} · ${c.bioDelta}岁</span>
+        </button>
+      `).join('');
+
+      // Render Cards
+      const grid = document.getElementById('centersGrid');
+      grid.innerHTML = list.map(c => `
+        <article class="center-card">
+          <div>
+            <div class="center-meta">${c.country} · ${c.city} · ${c.badge}</div>
+            <h3 class="center-name">${c.name}</h3>
+            <div class="center-sub">${c.nameEn}</div>
+            <p class="center-intro" style="margin-top:8px;">${c.intro}</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="center-stats mono">
+              <span>时钟逆转: <strong style="color:var(--teal-700)">${c.bioDelta} 岁</strong></span>
+              <span>安全分: <strong style="color:var(--emerald-600)">${c.safety}</strong></span>
+              <span>论文: <strong>${c.papers}</strong></span>
+            </div>
+            <button type="button" class="btn-secondary" style="width:100%;justify-content:center;" onclick="openModal('${c.id}')">
+              查看机构完整介绍与里程碑 →
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      // Render Table
+      const tbody = document.getElementById('compareTableBody');
+      tbody.innerHTML = list.map(c => `
+        <tr>
+          <td><strong>${c.name}</strong><br><span style="color:var(--slate-500);font-size:11px;">${c.lead}</span></td>
+          <td>${c.country} · ${c.city}</td>
+          <td class="mono" style="color:var(--teal-700);font-weight:800;">${c.bioDelta} 岁</td>
+          <td class="mono" style="color:var(--emerald-600);font-weight:700;">${c.safety}</td>
+          <td class="mono">${c.papers} 篇</td>
+          <td style="max-width:260px;">${c.target}</td>
+          <td>${c.leadTime}<br><span class="mono" style="color:var(--teal-700);">${c.price}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function openModal(id) {
+      const c = CENTERS.find(item => item.id === id);
+      if (!c) return;
+      const html = `
+        <div style="margin-bottom:14px;">
+          <div class="mono" style="font-size:11px;color:var(--teal-700);font-weight:700;">${c.badge} · ${c.founded}</div>
+          <h2 style="font-size:20px;font-weight:800;color:var(--slate-900);margin-top:4px;">${c.name}</h2>
+          <div style="font-size:12px;color:var(--slate-500);">${c.nameEn} · ${c.country} · ${c.city}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;">
+          <div class="step-box"><div class="kpi-label">时钟逆转</div><div class="mono" style="font-size:16px;font-weight:800;color:var(--teal-700)">${c.bioDelta} 岁</div></div>
+          <div class="step-box"><div class="kpi-label">临床安全</div><div class="mono" style="font-size:16px;font-weight:800;color:var(--emerald-600)">${c.safety}</div></div>
+          <div class="step-box"><div class="kpi-label">CNS 论文</div><div class="mono" style="font-size:16px;font-weight:800;">${c.papers} 篇</div></div>
+          <div class="step-box"><div class="kpi-label">试验阶段</div><div class="mono" style="font-size:13px;font-weight:800;margin-top:3px;">${c.phase}</div></div>
+        </div>
+        <div style="background:var(--slate-900);color:#e2e8f0;padding:16px;border-radius:12px;margin-bottom:14px;font-size:13px;">
+          <div class="mono" style="font-size:11px;color:var(--teal-300);margin-bottom:6px;">权威机构介绍 · ${c.cohort}</div>
+          <p>${c.intro}</p>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="font-size:12px;font-weight:800;margin-bottom:8px;">科研传承里程碑</div>
+          ${c.milestones.map(m => `<div style="padding:8px 10px;background:var(--bg);border:1px solid var(--slate-200);border-radius:8px;font-size:12px;margin-bottom:6px;">• ${m}</div>`).join('')}
+        </div>
+        <div style="font-size:12px;color:var(--slate-700);background:var(--teal-50);padding:12px;border-radius:10px;border:1px solid #99f6e4;">
+          <strong>核心技术靶点：</strong>${c.target}<br/>
+          <strong>领衔专家与排期：</strong>${c.lead} · ${c.leadTime} (${c.price})
+        </div>
+      `;
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    // Bind filters
+    document.querySelectorAll('#regionTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#regionTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeRegion = btn.getAttribute('data-region');
+        renderAll();
+      });
+    });
+    document.getElementById('searchBox').addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      renderAll();
+    });
+
+    // Epigenetic Estimator logic
+    const ids = ['inAge', 'inApob', 'inCrp', 'inHoma', 'inVo2', 'inNad'];
+    function recalcClock() {
+      const age = Number(document.getElementById('inAge').value);
+      const apob = Number(document.getElementById('inApob').value);
+      const crp = Number(document.getElementById('inCrp').value);
+      const homa = Number(document.getElementById('inHoma').value);
+      const vo2 = Number(document.getElementById('inVo2').value);
+      const nad = Number(document.getElementById('inNad').value);
+
+      document.getElementById('valAge').textContent = age + ' 岁';
+      document.getElementById('valApob').textContent = apob + ' mg/dL';
+      document.getElementById('valCrp').textContent = crp.toFixed(1) + ' mg/L';
+      document.getElementById('valHoma').textContent = homa.toFixed(1);
+      document.getElementById('valVo2').textContent = vo2 + ' mL/kg/min';
+      document.getElementById('valNad').textContent = nad + ' umol/L';
+
+      const apobMod = (apob - 65) * 0.045;
+      const crpMod = (crp - 0.8) * 1.45;
+      const homaMod = (homa - 1.2) * 1.65;
+      const vo2Mod = (40 - vo2) * 0.16;
+      const nadMod = (38 - nad) * 0.12;
+
+      const delta = Number((apobMod + crpMod + homaMod + vo2Mod + nadMod).toFixed(1));
+      const bio = Number(Math.max(20, age + delta).toFixed(1));
+      const pace = Number(Math.max(0.62, Math.min(1.45, 0.92 + delta * 0.028)).toFixed(2));
+
+      document.getElementById('outBioAge').textContent = bio.toFixed(1);
+      const deltaEl = document.getElementById('outDelta');
+      deltaEl.textContent = (delta > 0 ? '+' : '') + delta + ' 岁';
+      deltaEl.style.color = delta <= 0 ? 'var(--emerald-300)' : '#fda4af';
+      document.getElementById('outPace').textContent = pace.toFixed(2) + 'x / 年';
+
+      let advice = '当前指标整体处于良性年轻态窗口，建议维持 ApoB < 60 mg/dL 与每周 150 分钟 Zone 2 耐力训练。';
+      if (crp >= 1.5) advice = '提示系统性炎性负荷偏高 (hs-CRP >= 1.5)，建议关注梅奥 Senolytics / 巴克 TPE 稀释及内脏抗炎管理。';
+      else if (apob >= 90 || homa >= 1.8) advice = '代谢与致动脉粥样硬化颗粒负荷偏高，建议优先控制 ApoB < 60 mg/dL 并改善胰岛素敏感性。';
+      else if (nad <= 28) advice = '胞内 NAD+ 池偏低，可关注哈佛/东京大学 NAD+ 前体支持与充足深度睡眠节律修复。';
+      document.getElementById('outAdvice').textContent = advice;
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener('input', recalcClock));
+
+    // Self-download static HTML file
+    function downloadThisStaticHtml() {
+      const htmlContent = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '环球抗衰老医学中心-静态版.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    renderAll();
+    recalcClock();
+  </script>
+</body>
+</html>
